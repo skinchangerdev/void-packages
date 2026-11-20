@@ -1,6 +1,6 @@
 # Template file for 'textadept'
 pkgname=textadept
-version=12.9
+version=13.1
 revision=1
 build_style=cmake
 hostmakedepends="tar unzip pkg-config qt6-base"
@@ -13,43 +13,42 @@ homepage="https://orbitalquark.github.io/textadept/"
 # for distfiles and skip_extraction variables on every new release (and
 # checksums updated accordingly). This is so that XBPS can cache them. Details:
 # https://github.com/void-linux/void-packages/pull/15627#issuecomment-549018252
-# This goes for cmake.patch as well.
 distfiles="https://github.com/orbitalquark/textadept/archive/textadept_${version}.tar.gz
- https://www.scintilla.org/scintilla557.tgz
- https://github.com/orbitalquark/scinterm/archive/scinterm_5.5.zip
- https://github.com/orbitalquark/scintillua/archive/scintillua_6.6.zip
- https://www.lua.org/ftp/lua-5.4.8.tar.gz
+ https://www.scintilla.org/scintilla568.tgz
+ https://github.com/orbitalquark/scinterm/archive/scinterm_6.0.zip
+ https://github.com/orbitalquark/scintillua/archive/scintillua_6.8.zip
+ https://lua.org/ftp/lua-5.5.1.tar.gz
  https://www.inf.puc-rio.br/~roberto/lpeg/lpeg-1.1.0.tar.gz
  https://github.com/keplerproject/luafilesystem/archive/v1_8_0.zip
  https://github.com/orbitalquark/lua-std-regex/archive/1.0.zip
- https://github.com/ThomasDickey/cdk-snapshots/archive/refs/tags/t20240619.tar.gz
+ https://github.com/ThomasDickey/cdk-snapshots/archive/refs/tags/t20260119.tar.gz
  https://www.leonerd.org.uk/code/libtermkey/libtermkey-0.22.tar.gz
  https://github.com/DaanDeMeyer/reproc/archive/refs/tags/v14.2.5.zip
- https://github.com/itay-grudev/SingleApplication/archive/refs/tags/v3.5.3.zip"
-checksum="b675549ea3a77638f7bc02cf0f065c35eb2b3eb8ea721c40ea4539752a14b08b
- b37e1a239ff8c77cebd72db6ce25264b35cbecbbffad60f9ce7e838f5195a21e
- 1bf084ccd564c0997c0881664a3b5510e5f56c3aa79e73bd8494775632d07f79
- ac5cdaf7f21279eb771ac122f6608cea6525f66a6d05f38a59bc4cc98290bc60
- 4f18ddae154e793e46eeab727c59ef1c0c0c2b744e7b94219710d76f530629ae
+ https://github.com/qtproject/qt-solutions/archive/777e95ba69952f11eaec0adfb0cb987fabcdecb3.zip"
+checksum="7446ab98f1bec8ae65bfdc6c1c3a46fa0c734dae00a250f62fa0d4589372c6e2
+ ca7fda23125289bbf473afd6fcd4959f65e828bff1a8ae60c603b34dfcb3a777
+ af65b064ed1486b715d91a6c7d6e290d01c74ba618b87cef21823f170ebda06e
+ c5b621af8de081dd5fe5274efc338b57b0ba0270d560e3082463af07abd5caf8
+ 1c4b4068d67061f2a2231ad2b5422e77acea1487ea9890f6320af614f4373dce
  4b155d67d2246c1ffa7ad7bc466c1ea899bbc40fef0257cc9c03cecbaed4352a
  e3a6beca7a8a90522eed31db6ccdc5ed65a433826500c6862784e27671b9e18a
  5b684a1ce7ea632a37aa4f98bcf265cd97d9d70c5998c56985295c6aa97e74e1
- 69a2c96ce23b3137929ecc011c67b030554cc532ab00a011cbbccf01dacaa611
+ 0f3095d7983227c06d1d326a6c95e0255e944be8a0f9748174840bfb3edd0cb5
  6945bd3c4aaa83da83d80a045c5563da4edd7d0374c62c0d35aec09eb3014600
  21b168c38adb22f4b48391d8193dbc3927f1f2e678c2058d6944a29b64acc6c9
- ec8a68a24da974397668370a5a9d1fe281bfcbd7390ed1b14642921634f1881f"
+ 195f1fcabe80e711199517f20b916d603ea260b1a2d7abcc8ce980af67f3cc96"
 skip_extraction="
- scintilla557.tgz
- scinterm_5.5.zip
- scintillua_6.6.zip
- lua-5.4.8.tar.gz
+ scintilla568.tgz
+ scinterm_6.0.zip
+ scintillua_6.8.zip
+ lua-5.5.1.tar.gz
  lpeg-1.1.0.tar.gz
  v1_8_0.zip
  1.0.zip
- t20240619.tar.gz
+ t20260119.tar.gz
  libtermkey-0.22.tar.gz
  v14.2.5.zip
- v3.5.3.zip"
+ 777e95ba69952f11eaec0adfb0cb987fabcdecb3.zip"
 
 post_extract() {
 	# We copy the downloaded dep files to build directory so that cmake doesn't try to redownload them.
